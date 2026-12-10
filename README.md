@@ -1,0 +1,2 @@
+# rotina
+rotina operacional diária.
