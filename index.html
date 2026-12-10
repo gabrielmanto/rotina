@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rotina diária</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ededed;
+    --surface: #ffffff;
+    --ink: #333333;
+    --ink-2: #666666;
+    --muted: #8a8a8a;
+    --rule: #dcdcdc;
+    --brand-navy: #2d3277;
+    --brand-yellow: #ffe600;
+    --brand-yellow-deep: #f0d900;
+    --ink-blue: #333333;
+    --signal: #ffe600;
+    --signal-soft: #fff7b8;
+    --done: #a3a3a3;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1f1f1f;
+      --surface: #2a2a2a;
+      --ink: #f2f2f2;
+      --ink-2: #c8c8c8;
+      --muted: #8f8f8f;
+      --rule: #3d3d3d;
+      --brand-navy: #ffe600;
+      --brand-yellow: #ffe600;
+      --brand-yellow-deep: #f0d900;
+      --ink-blue: #ffe600;
+      --signal: #ffe600;
+      --signal-soft: #4a4520;
+      --done: #6d6d6d;
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    font-weight: 400;
+    letter-spacing: normal;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  main {
+    max-width: 720px;
+    margin: 24px auto;
+    padding: 56px 22px 96px;
+  }
+
+  /* Cabeçalho */
+  header {
+    background: var(--brand-yellow);
+    margin: -56px -22px 16px;
+    padding: 36px 22px 28px;
+    border-radius: 6px 6px 0 0;
+  }
+  header h1 {
+    font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-weight: 700;
+  }
+  header .sub { color: #333333; }
+  header .barra { background: rgba(51, 51, 51, 0.18); }
+  header .barra > span { background: #333333; }
+  header #progresso-texto { color: #333333; }
+  main {
+    background: var(--surface);
+    border-radius: 6px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  }
+  h1 {
+    font-weight: 700;
+    font-size: clamp(1.9rem, 5vw, 2.5rem);
+    line-height: 1.15;
+    letter-spacing: 0;
+    color: #333333;
+    margin: 0 0 12px;
+  }
+  .sub {
+    color: var(--ink-2);
+    margin: 0;
+    font-size: 0.95rem;
+    max-width: 52ch;
+  }
+  .progresso {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 20px;
+    font-variant-numeric: tabular-nums;
+    font-size: 0.9rem;
+    color: var(--ink-2);
+  }
+  .barra {
+    flex: 1;
+    height: 4px;
+    background: var(--rule);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .barra > span {
+    display: block;
+    height: 100%;
+    width: 0%;
+    background: var(--ink-blue);
+    transition: width 0.3s ease;
+  }
+
+  /* Seções */
+  section {
+    padding: 36px 0 12px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+  h2 {
+    font-weight: 700;
+    font-size: 1.25rem;
+    margin: 0;
+    letter-spacing: 0;
+    color: var(--ink);
+  }
+  .count {
+    font-size: 0.88rem;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { border-bottom: 1px solid var(--rule); }
+  li:last-child { border-bottom: none; }
+
+  /* Itens com checkbox */
+  label.item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 14px 2px;
+    cursor: pointer;
+  }
+  label.item input {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+    flex-shrink: 0;
+    border: 1.5px solid var(--ink-2);
+    border-radius: 2px;
+    background: transparent;
+    cursor: pointer;
+    display: grid;
+    place-content: center;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  label.item input:checked {
+    background: var(--ink-blue);
+    border-color: var(--ink-blue);
+  }
+  label.item input:checked::after {
+    content: "";
+    width: 8px;
+    height: 4px;
+    border-left: 2px solid var(--bg);
+    border-bottom: 2px solid var(--bg);
+    transform: rotate(-45deg) translate(1px, -1px);
+  }
+  label.item input:focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: 3px;
+  }
+  .text { flex: 1; color: var(--ink); }
+  input:checked ~ .text {
+    color: var(--done);
+    text-decoration: line-through;
+    text-decoration-color: var(--done);
+  }
+  .sub-item {
+    margin: -6px 0 16px 34px;
+    font-size: 0.9rem;
+    color: var(--ink-2);
+    border-left: 2px solid var(--signal);
+    padding: 2px 0 2px 12px;
+  }
+
+  /* Linha do tempo hora a hora */
+  .timeline {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .timeline li {
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .timeline label.item {
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 6px;
+    text-align: center;
+  }
+  .timeline label.item input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+  }
+  .timeline .text {
+    flex: none;
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--ink);
+    letter-spacing: 0;
+  }
+  .timeline li.next {
+    border-color: var(--signal);
+    background: var(--signal-soft);
+    box-shadow: 0 0 0 2px var(--signal);
+  }
+  .timeline li.next .text { color: var(--ink); }
+  .proxima {
+    margin: 14px 0 0;
+    font-size: 0.92rem;
+    color: var(--ink-2);
+  }
+  .proxima strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  /* Botões e ações */
+  .actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+    flex-wrap: wrap;
+  }
+  button {
+    font: inherit;
+    font-size: 0.9rem;
+    color: var(--ink);
+    background: transparent;
+    border: 1px solid var(--ink);
+    border-radius: 2px;
+    padding: 9px 16px;
+    cursor: pointer;
+  }
+  button:hover {
+    background: var(--ink);
+    color: var(--bg);
+  }
+  button:focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: 3px;
+  }
+  button.primario {
+    background: var(--brand-yellow);
+    border-color: var(--brand-yellow);
+    color: #333333;
+    font-weight: 600;
+  }
+  button.primario:hover {
+    background: var(--brand-yellow-deep);
+    border-color: var(--brand-yellow-deep);
+    color: #333333;
+  }
+
+  .note {
+    font-size: 0.88rem;
+    color: var(--muted);
+    margin: 10px 0 0;
+  }
+  .search {
+    width: 100%;
+    font: inherit;
+    font-size: 0.95rem;
+    color: var(--ink);
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--ink-2);
+    padding: 10px 2px;
+    margin: 6px 0 4px;
+    border-radius: 0;
+  }
+  .search:focus-visible {
+    outline: none;
+    border-bottom: 2px solid var(--signal);
+  }
+  .search::placeholder { color: var(--muted); }
+
+  .alarmes {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+  }
+
+  .relatorio {
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    font-size: 0.85rem;
+    color: var(--ink);
+    background: transparent;
+    border-left: 2px solid var(--ink-blue);
+    padding: 14px 16px;
+    margin: 18px 0 0;
+    white-space: pre-wrap;
+    line-height: 1.6;
+  }
+  .hidden { display: none !important; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+  @media (max-width: 480px) {
+    main { padding: 40px 18px 72px; }
+    .timeline { grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Rotina diária</h1>
+    <p class="sub">Suas marcações ficam salvas neste navegador e são zeradas a cada novo dia.</p>
+    <div class="progresso">
+      <div class="barra" aria-hidden="true"><span id="barra-dia"></span></div>
+      <span id="progresso-texto"></span>
+    </div>
+  </header>
+
+  <section aria-labelledby="h-diaria">
+    <div class="section-head">
+      <h2 id="h-diaria">Tarefas do dia</h2>
+      <span class="count" id="count-diaria"></span>
+    </div>
+    <ul id="lista-diaria"></ul>
+    <div class="actions">
+      <button type="button" id="btn-novo-dia">Começar novo dia</button>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-hora">
+    <div class="section-head">
+      <h2 id="h-hora">Procedimento hora a hora</h2>
+      <span class="count" id="count-hora"></span>
+    </div>
+    <p class="proxima" id="proxima"></p>
+    <ul class="timeline" id="lista-hora"></ul>
+    <div class="alarmes">
+      <button type="button" class="primario" id="btn-alarme">Ativar lembretes</button>
+      <span class="note" id="status-alarme"></span>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-relatorio">
+    <div class="section-head">
+      <h2 id="h-relatorio">Relatório do dia</h2>
+    </div>
+    <div class="actions">
+      <button type="button" id="btn-relatorio">Gerar relatório</button>
+      <button type="button" id="btn-copiar" class="hidden">Copiar texto</button>
+    </div>
+    <pre id="saida-relatorio" class="relatorio hidden"></pre>
+  </section>
+
+  <section aria-labelledby="h-rep">
+    <div class="section-head">
+      <h2 id="h-rep">Feedback semanal com REPs</h2>
+      <span class="count" id="count-rep"></span>
+    </div>
+    <label for="busca-rep" class="note">Buscar pelo nome</label>
+    <input type="search" id="busca-rep" class="search" placeholder="Digite um nome">
+    <ul id="lista-rep"></ul>
+    <div class="actions">
+      <button type="button" id="btn-nova-semana">Nova semana</button>
+    </div>
+  </section>
+</main>
+
+<script>
+  const ROTINA = [
+    "Entrar e conferir as carretas do monitoramento",
+    "Verificar e-mails e chamados no Shield",
+    "Ajuste diário dos pontos",
+    "Conferência de Labor Plan",
+    "Preenchimento da planilha de SPAM",
+    "Ajuste nos BH para compensação de HE"
+  ];
+
+  // Sub-itens exibidos abaixo de uma tarefa (não entram na contagem)
+  const ROTINA_SUB = {
+    0: "Caso tenhamos alguma carreta atrasada: reportar para a liderança e acionar a CCO."
+  };
+
+  const REPS = [
+    "Edivania Alves Santos",
+    "Edson de Cacio Alves Damasceno",
+    "Guilherme dos Santos Barros",
+    "Lucas Felipe Novaes",
+    "Marcos Apolinário",
+    "Olrich Dieudonne",
+    "Ricardo Gelpke",
+    "Julio Henrique Pimentel Medrano",
+    "Glaubiele Rodrigeus Moura",
+    "Eric Leonardo Rufin da Silva Cotrin",
+    "Natalia Monique Demetrio Rodrigues",
+    "Pedro Henrique Castelhano",
+    "Pedro Henrique Polli Novais",
+    "Renan Marcel Mazzutti Isaias",
+    "Alan Mackson de Oliveira Brasil"
+  ];
+
+  // Procedimento hora a hora: 00:10 às 06:10 (7 verificações)
+  const HORAS = Array.from({ length: 7 }, (_, h) =>
+    String(h).padStart(2, "0") + ":10"
+  );
+
+  const CHAVE = "rotina-diaria-v1";
+
+  // Armazenamento com fallback: se o navegador bloquear, o app continua funcionando só em memória
+  let armazenamentoOK = true;
+  function carregar() {
+    try {
+      const bruto = window.localStorage.getItem(CHAVE);
+      return bruto ? JSON.parse(bruto) : null;
+    } catch (e) {
+      armazenamentoOK = false;
+      return null;
+    }
+  }
+  function salvar() {
+    try {
+      window.localStorage.setItem(CHAVE, JSON.stringify(estado));
+    } catch (e) {
+      armazenamentoOK = false;
+    }
+  }
+
+  function hojeISO() {
+    const d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+
+  const salvo = carregar();
+  const estado = {
+    dia: hojeISO(),
+    diaria: ROTINA.map(() => false),
+    hora: HORAS.map(() => false),
+    rep: REPS.map(() => false),
+    alertados: []
+  };
+
+  if (salvo) {
+    if (salvo.dia === hojeISO()) {
+      estado.diaria = salvo.diaria || estado.diaria;
+      estado.hora = salvo.hora || estado.hora;
+      estado.alertados = salvo.alertados || [];
+    }
+    estado.rep = salvo.rep || estado.rep;
+  }
+
+  function verificarNovoDia() {
+    if (estado.dia !== hojeISO()) {
+      estado.dia = hojeISO();
+      estado.diaria = ROTINA.map(() => false);
+      estado.hora = HORAS.map(() => false);
+      estado.alertados = [];
+      salvar();
+      renderTudo();
+    }
+  }
+
+  function criarItem(texto, marcado, aoMudar) {
+    const li = document.createElement("li");
+    const label = document.createElement("label");
+    label.className = "item";
+    const input = document.createElement("input");
+    input.type = "checkbox";
+    input.checked = marcado;
+    input.addEventListener("change", () => {
+      aoMudar(input.checked);
+      salvar();
+      atualizarContagens();
+    });
+    const span = document.createElement("span");
+    span.className = "text";
+    span.textContent = texto;
+    label.appendChild(input);
+    label.appendChild(span);
+    li.appendChild(label);
+    return li;
+  }
+
+  function renderDiaria() {
+    const ul = document.getElementById("lista-diaria");
+    ul.innerHTML = "";
+    ROTINA.forEach((texto, i) => {
+      const li = criarItem(texto, estado.diaria[i], v => estado.diaria[i] = v);
+      ul.appendChild(li);
+      if (ROTINA_SUB[i]) {
+        const sub = document.createElement("p");
+        sub.className = "sub-item";
+        sub.textContent = ROTINA_SUB[i];
+        ul.appendChild(sub);
+      }
+    });
+  }
+
+  function renderHora() {
+    const ul = document.getElementById("lista-hora");
+    ul.innerHTML = "";
+    HORAS.forEach((h, i) => {
+      ul.appendChild(criarItem(h, estado.hora[i], v => estado.hora[i] = v));
+    });
+    destacarProxima();
+  }
+
+  function minutosDoDia(hhmm) {
+    const [h, m] = hhmm.split(":").map(Number);
+    return h * 60 + m;
+  }
+
+  function destacarProxima() {
+    const agora = new Date();
+    const minAgora = agora.getHours() * 60 + agora.getMinutes();
+    const itens = document.querySelectorAll("#lista-hora li");
+    itens.forEach(li => li.classList.remove("next"));
+    const texto = document.getElementById("proxima");
+    const idx = HORAS.findIndex((h, i) => minutosDoDia(h) >= minAgora && !estado.hora[i]);
+    if (idx === -1) {
+      texto.textContent = "Nenhuma verificação pendente até as 06:10.";
+      return;
+    }
+    itens[idx].classList.add("next");
+    texto.innerHTML = "Próxima verificação: <strong>" + HORAS[idx] + "</strong>";
+  }
+
+  function renderRep(filtro = "") {
+    const ul = document.getElementById("lista-rep");
+    ul.innerHTML = "";
+    const termo = filtro.trim().toLowerCase();
+    REPS.forEach((nome, i) => {
+      if (termo && !nome.toLowerCase().includes(termo)) return;
+      ul.appendChild(criarItem(nome, estado.rep[i], v => estado.rep[i] = v));
+    });
+  }
+
+  function atualizarContagens() {
+    const contar = arr => arr.filter(Boolean).length;
+    const feitasDia = contar(estado.diaria);
+    const totalDia = ROTINA.length;
+    document.getElementById("count-diaria").textContent = feitasDia + " de " + totalDia + " feitas";
+    document.getElementById("count-hora").textContent = contar(estado.hora) + " de " + HORAS.length + " marcadas";
+    document.getElementById("count-rep").textContent = contar(estado.rep) + " de " + REPS.length + " nesta semana";
+
+    const percentual = Math.round((feitasDia / totalDia) * 100);
+    document.getElementById("barra-dia").style.width = percentual + "%";
+    document.getElementById("progresso-texto").textContent = feitasDia + " de " + totalDia + " tarefas do dia";
+    destacarProxima();
+  }
+
+  function renderTudo() {
+    renderDiaria();
+    renderHora();
+    renderRep(document.getElementById("busca-rep").value);
+    atualizarContagens();
+  }
+
+  // Alarmes: funcionam enquanto a página estiver aberta em uma aba
+  const statusAlarme = document.getElementById("status-alarme");
+  const btnAlarme = document.getElementById("btn-alarme");
+
+  function tocarSom() {
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.frequency.value = 880;
+      gain.gain.value = 0.2;
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.6);
+    } catch (e) { /* sem som disponível */ }
+  }
+
+  function disparar(horario) {
+    tocarSom();
+    if ("Notification" in window && Notification.permission === "granted") {
+      new Notification("Procedimento hora a hora", {
+        body: "Hora de fazer a verificação das " + horario + ".",
+      });
+    }
+  }
+
+  function checarAlarmes() {
+    const agora = new Date();
+    const minAgora = agora.getHours() * 60 + agora.getMinutes();
+    HORAS.forEach((h, i) => {
+      const alvo = minutosDoDia(h);
+      if (minAgora === alvo && !estado.hora[i] && !estado.alertados.includes(h)) {
+        estado.alertados.push(h);
+        salvar();
+        disparar(h);
+      }
+    });
+  }
+
+  btnAlarme.addEventListener("click", async () => {
+    if (!("Notification" in window)) {
+      statusAlarme.textContent = "Este navegador não permite notificações. O som continua ativo com a página aberta.";
+      tocarSom();
+      return;
+    }
+    const permissao = await Notification.requestPermission();
+    statusAlarme.textContent = permissao === "granted"
+      ? "Lembretes ativados para cada :10 entre 00:10 e 06:10, com a página aberta."
+      : "Sem permissão de notificação. Você ainda pode manter a página aberta para ouvir o aviso sonoro.";
+    tocarSom();
+  });
+
+  document.getElementById("btn-novo-dia").addEventListener("click", () => {
+    estado.diaria = ROTINA.map(() => false);
+    estado.hora = HORAS.map(() => false);
+    estado.alertados = [];
+    salvar();
+    renderDiaria();
+    renderHora();
+    atualizarContagens();
+  });
+
+  document.getElementById("btn-nova-semana").addEventListener("click", () => {
+    estado.rep = REPS.map(() => false);
+    salvar();
+    renderRep(document.getElementById("busca-rep").value);
+    atualizarContagens();
+  });
+
+  document.getElementById("busca-rep").addEventListener("input", e => {
+    renderRep(e.target.value);
+  });
+
+  // Relatório do dia
+  function gerarRelatorio() {
+    const feitas = ROTINA.filter((_, i) => estado.diaria[i]);
+    const pendentes = ROTINA.filter((_, i) => !estado.diaria[i]);
+    const horasFeitas = HORAS.filter((_, i) => estado.hora[i]);
+    const horasPendentes = HORAS.filter((_, i) => !estado.hora[i]);
+    const repsFeitos = REPS.filter((_, i) => estado.rep[i]);
+
+    const linhas = [];
+    linhas.push("Relatório da rotina diária - " + estado.dia.split("-").reverse().join("/"));
+    linhas.push("");
+    linhas.push("Tarefas do dia: " + feitas.length + " de " + ROTINA.length + " feitas");
+    feitas.forEach(t => linhas.push("  [x] " + t));
+    pendentes.forEach(t => linhas.push("  [ ] " + t));
+    linhas.push("");
+    linhas.push("Hora a hora: " + horasFeitas.length + " de " + HORAS.length + " marcadas");
+    horasFeitas.forEach(h => linhas.push("  [x] " + h));
+    horasPendentes.forEach(h => linhas.push("  [ ] " + h));
+    linhas.push("");
+    linhas.push("Feedback com REPs nesta semana: " + repsFeitos.length + " de " + REPS.length);
+    repsFeitos.forEach(n => linhas.push("  [x] " + n));
+    return linhas.join("\n");
+  }
+
+  const btnRelatorio = document.getElementById("btn-relatorio");
+  const btnCopiar = document.getElementById("btn-copiar");
+  const saidaRelatorio = document.getElementById("saida-relatorio");
+
+  btnRelatorio.addEventListener("click", () => {
+    saidaRelatorio.textContent = gerarRelatorio();
+    saidaRelatorio.classList.remove("hidden");
+    btnCopiar.classList.remove("hidden");
+  });
+
+  btnCopiar.addEventListener("click", async () => {
+    const texto = saidaRelatorio.textContent;
+    try {
+      await navigator.clipboard.writeText(texto);
+    } catch (e) {
+      const area = document.createElement("textarea");
+      area.value = texto;
+      document.body.appendChild(area);
+      area.select();
+      document.execCommand("copy");
+      area.remove();
+    }
+    btnCopiar.textContent = "Copiado";
+    setTimeout(() => btnCopiar.textContent = "Copiar texto", 1500);
+  });
+
+  if (!armazenamentoOK) {
+    document.querySelector(".sub").textContent =
+      "Este navegador bloqueou o salvamento. As marcações valem só até fechar a página.";
+  }
+
+  renderTudo();
+  setInterval(() => {
+    verificarNovoDia();
+    checarAlarmes();
+    destacarProxima();
+  }, 30000);
+</script>
+</body>
+</html>
